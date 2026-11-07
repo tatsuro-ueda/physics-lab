@@ -1,0 +1,28 @@
+# tasknote の退避・送信の設定（tasknote migrate が llm-wiki/adapter.yml の `tasknote_ship` から移した）。
+# llm-wiki/adapter.yml にあった注記:
+# close済tasknoteの送信箱設定（2026-07-20 physics-lab衛星化）。
+# tn-close時は shared helper（~/.local/share/chezmoi/shared/llm-wiki-core/python/
+# llm_wiki_tasknote_ship_helper.py）がこの設定を読んで送信箱へ出す。
+# business-docs側のfetchが回収し、bd commit確認後に送信箱から消える。
+
+[ship]
+enabled = true
+outbox_root = "todos/files-to-fetch"
+category = "5-製品開発/physics-lab"
+wont_root = "todos/wont"
+
+# チェックリスト・根拠文書の場所（tasknote migrate が .tasknote-paths.yml から移した。読み手は make-development-checklist と
+# shared/development-checklist/）。旧 llm_wiki_update_docs の中身は1段上げて [checklist] 直下と子表に置いた。
+
+[checklist]
+docs_root = "docs"
+default_targets = [
+  "architecture",
+  "repository_structure",
+  "framework_rule",
+  "ux_policy",
+]
+
+[checklist.target_docs]
+framework_rule = "coding-rules.md"
+ux_policy = "UX-policy.md"

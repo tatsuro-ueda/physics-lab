@@ -86,9 +86,13 @@ for i in icons/*.png; do convert "$i" -depth 8 -strip PNG32:"$i"; done
 - 軸ラベルには「正の向き」まで書く（例：アプリでは東を正）
 - iOS Safariは加速度の符号がW3C仕様と逆なので、`IOS_SIGN` で補正する（phyphox-iOSの `kG=-9.81` と同じ考え方）
 
+## GPS のグラフと軌跡を直す場所
+
+- 時間とともに変わるグラフは [location.html](../src/location.html) の `createTimeSeriesCharts` 呼び出しで表示項目を設定する。描画の共通処理は [lab-common.js](../src/lab-common.js) の同名の関数にある。
+- 上から見た軌跡の向きや自動ズームは [location.html](../src/location.html) の `drawTrack` で調整する。時系列グラフとは別の処理。
+
 ## 今後の整理（同型散在の残り）
 
-- `location.html` の `drawGraph` は `lab-common.js` とほぼ同型。系列型（t/v分離）対応を共通側に入れて統合する
 - `sound.html` / `compass.html` は旧デザインの独自実装（メニュー非表示）。使う判断が固まったら共通様式へ移す
 
 ## 関連資料

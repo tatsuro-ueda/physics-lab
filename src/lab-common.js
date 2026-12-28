@@ -571,6 +571,14 @@ function createXYZLab(cfg) {
 
   function setPlayIcon(playing) {
     playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+    if (cfg.playLabels) {
+      const label = playing ? cfg.playLabels.pause : cfg.playLabels.start;
+      const text = document.createElement('span');
+      text.textContent = label;
+      playBtn.appendChild(text);
+      playBtn.title = label;
+      playBtn.setAttribute('aria-label', label);
+    }
   }
 
   setPlayIcon(false);

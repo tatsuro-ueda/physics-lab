@@ -35,6 +35,15 @@
     font-size: 1.5rem; padding: 8px 12px; cursor: pointer;
   }
   header button svg { display: block; }
+  #playBtn { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+  #playBtn span { font-size: 0.9rem; font-weight: bold; }
+  .driver-popover .driver-popover-close-btn {
+    width: 44px; height: 44px; color: #eee; font-size: 24px;
+  }
+  .driver-popover .driver-popover-close-btn:focus-visible {
+    outline: 2px solid var(--phx-orange); outline-offset: -3px;
+  }
+  .driver-popover .driver-popover-title { padding-right: 30px; }
   header a.dl { color: #1a1a1a; text-decoration: none; font-size: 1.3rem; padding: 8px 12px; }
   main { max-width: 760px; margin: 0 auto; padding: 8px; }
   .card {
@@ -101,7 +110,7 @@
 <header>
   <a class="back" href="index.html" id="backLink">←</a>
   <div class="title">加速度</div>
-  <button id="playBtn" title="計測開始">▶</button>
+  <button id="playBtn" title="計測開始" aria-label="計測開始">▶ 開始</button>
   <button id="resetBtn" title="計測を止めてデータを消す"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-label="削除"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
   <button id="missionBtn" title="チュートリアル（グラフの読み方を体験で学ぶ）"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-label="チュートリアル"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></button>
 </header>
@@ -152,6 +161,7 @@ const rand = (a) => a[Math.floor(Math.random() * a.length)];
 
 let motionHandler = null;   // devicemotion リスナー（タブ離脱時に解除してセンサーを手放す）
 const lab = createXYZLab({
+  playLabels: { start: '開始', pause: '停止' },
   unit: 'm/s²',
   digits: 1,        // ヘッダー現在値は小数1桁
   padMin: 0.5,
@@ -354,12 +364,12 @@ setInterval(() => tut.tick(null), 200);
 createOnboardingTour({
   key: 'phylab-acc-tour-seen',
   steps: [
-    { element: '.tabs',
-      popover: { title: '表示の切りかえ', description: '3つの見方を切りかえられるよ', side: 'bottom' } },
+    { element: '#playBtn',
+      popover: { title: 'ここから計測開始', description: '右上の×で閉じて「開始」を押そう', side: 'bottom' } },
     { element: '#card-x',
       popover: { title: 'グラフ', description: '縦軸はm/s²、横軸は秒だよ', side: 'bottom' } },
     { element: '#missionBtn',
-      popover: { title: 'チュートリアル', description: '押して使い方を体験してみてね', side: 'bottom' } },
+      popover: { title: 'チュートリアル', description: '体験はここ。計測は上の「開始」から', side: 'bottom' } },
   ],
 });
 </script>

@@ -23,12 +23,16 @@ class DeployWorkflowTest(unittest.TestCase):
         self.assertIn("/etc/sudoers.d/physics-lab-publish", installer)
         self.assertIn("/usr/local/bin/physics-lab-publish", installer)
 
-    def test_readme_uses_deploy_script_workflow(self):
+    def test_readme_links_to_deploy_workflow(self):
         readme = README.read_text(encoding="utf-8")
+        guide = "docs/maintainer-operations.md"
+        self.assertIn(f"]({guide})", readme)
 
-        self.assertIn("sudo ./scripts/install-deploy-helper.sh", readme)
-        self.assertIn("./scripts/deploy-physics-lab", readme)
-        self.assertNotIn("sudo cp ~/physics-lab/*.html /srv/www/physics-lab/", readme)
+        operations = (ROOT / guide).read_text(encoding="utf-8")
+        self.assertIn("sudo ./scripts/install-deploy-helper.sh", operations)
+        self.assertIn("./scripts/deploy-physics-lab", operations)
+        for text in (readme, operations):
+            self.assertNotIn("sudo cp ~/physics-lab/*.html /srv/www/physics-lab/", text)
 
 
 if __name__ == "__main__":

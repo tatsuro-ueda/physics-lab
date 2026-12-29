@@ -3,7 +3,7 @@
 # close済tasknoteの送信箱設定（2026-07-20 physics-lab衛星化）。
 # tn-close時は shared helper（~/.local/share/chezmoi/shared/llm-wiki-core/python/
 # llm_wiki_tasknote_ship_helper.py）がこの設定を読んで送信箱へ出す。
-# business-docs側のfetchが回収し、bd commit確認後に送信箱から消える。
+# 送信箱から HTTPS で business-docs に送り、受理されたノートだけ送信側が片づける。
 
 [ship]
 enabled = true
@@ -26,3 +26,14 @@ default_targets = [
 [checklist.target_docs]
 framework_rule = "coding-rules.md"
 ux_policy = "UX-policy.md"
+
+[checklist.development_checklist]
+mode = "review_triggers"
+target_items = 131
+
+[checklist.development_checklist.section_descriptions]
+site = "ヘッダーの高さや色、計測値・3軸の見分け方、共通部品・読み上げ名、画面幅や縦横の表示を変える"
+A = "計測・描画・状態や入力の扱い、権限・外部通信、初回案内・判定・停止処理、正本と配布物の関係を変える"
+B = "src/ 以下（HTML・JS・CSSなど）を直すときは毎回読む。全参照ページの検証・生成物の更新、テストや仕様の置き場、オフライン利用を含む"
+C = "実装・テスト・仕様書・開発手順を直すときは毎回読む。共通処理・判定・配布と端末の制約も含む"
+D = "グラフの読み取り・拡大・開始・停止、案内・失敗時の操作や観察結果を変える。センサーや判定側の変更も含む"
